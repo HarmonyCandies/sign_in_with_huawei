@@ -43,6 +43,6 @@ print(response);
 
 **[华为账号一键登录（获取手机号和UnionID/OpenID）][3]** 尚未实现，欢迎 PR
 
-[1]: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/account-preparations-V5
-[2]: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/account-unionid-login-V5
-[3]: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/account-phone-unionid-login-V5
+[1]: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/account-preparations
+[2]: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/account-unionid-login
+[3]: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/account-phone-unionid-login
