@@ -94,7 +94,8 @@ export default class SignInWithHuaweiPlugin implements FlutterPlugin, MethodCall
     const forceLogin: boolean = call.argument("forceLogin");
     const state: string | null = call.argument("state");
     const nonce: string | null = call.argument("nonce");
-    const idTokenAlg: string = call.argument("idTokenSignAlgorithm");
+    // Dart sends `idTokenAlg`; accept legacy `idTokenSignAlgorithm` as fallback.
+    const idTokenAlg: string = call.argument("idTokenAlg") ?? call.argument("idTokenSignAlgorithm");
 
     const provider = new authentication.HuaweiIDProvider();
     const loginRequest = provider.createLoginWithHuaweiIDRequest();
@@ -107,10 +108,10 @@ export default class SignInWithHuaweiPlugin implements FlutterPlugin, MethodCall
   }
 
   mapIdTokenAlgorithm(idTokenAlg: string): authentication.IdTokenSignAlgorithm {
-    if (idTokenAlg == "PS256") {
-      return authentication.IdTokenSignAlgorithm.PS256
-    } else {
+    if (idTokenAlg == "RS256") {
       return authentication.IdTokenSignAlgorithm.RS256
+    } else {
+      return authentication.IdTokenSignAlgorithm.PS256
     }
   }
 
