@@ -95,7 +95,9 @@ describe('SignInWithHuaweiPlugin.ets stays in sync', () => {
   });
 
   it('defaults mapIdTokenAlgorithm to PS256 unless the value is RS256', () => {
-    const mapFn = source.match(/mapIdTokenAlgorithm\([\s\S]*?\n  \}/);
+    const mapFn = source.match(
+      /mapIdTokenAlgorithm\(idTokenAlg:\s*string\):[\s\S]*?\n  \}/,
+    );
     assert.ok(mapFn, 'mapIdTokenAlgorithm not found in plugin source');
     assert.match(mapFn[0], /idTokenAlg\s*==\s*["']RS256["']/);
     assert.match(mapFn[0], /IdTokenSignAlgorithm\.PS256/);
